@@ -1,6 +1,6 @@
 # Power BI project
 
-Place the Power BI project files here. Prefer the Power BI Project (`.pbip`) format so the report and semantic model definitions can be reviewed and versioned as text.
+This folder contains the version-controlled Power BI Project (`FMProject.pbip`), report definition, and semantic model. The repository root [`README.md`](../README.md) provides the project overview, screenshots, data context, and exploration steps.
 
-Binary `.pbix` and `.pbit` files are intentionally ignored by the repository. Keep local source exports outside version control and document any required schema or query-path changes in [`../Documentation/`](../Documentation/).
+The PBIP format keeps report and semantic-model definitions available as text for review and version control. Binary `.pbix` and `.pbit` files are intentionally ignored. Keep local source exports outside version control and document query-path or schema changes in [`../Documentation/`](../Documentation/).
 

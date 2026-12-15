@@ -1,6 +1,6 @@
 # Football Recruitment & Scouting Analytics
 
-**Power BI portfolio project | Football data analytics | Recruitment decision support**
+**Power BI project | Football data analytics | Recruitment decision support**
 
 An interactive Power BI solution designed to help a football recruitment department explore the player market, evaluate players within positions, and identify potential recruitment candidates using transparent, role-specific performance criteria.
 
