@@ -19,14 +19,19 @@ The report is designed to help answer questions such as:
 
 ## Current dashboard
 
-| Page | Purpose
-|---|---|---|
-| 01 - Recruitment Overview | Market overview, player distribution and standout performers
-| 02 - Position Analysis | Position-filtered rankings, percentiles and performance relationships 
-| 03 - Role-Based Recruitment | Compare club reference players and filter external candidates using adjustable thresholds 
-| 04 - Player Comparison | Side-by-side player evaluation
+| Page | Purpose |
+|---|---|
+| 01 - Recruitment Overview | Market overview, player distribution and standout performers |
+| 02 - Position Analysis | Position-filtered rankings, percentiles and performance relationships |
+| 03 - Role-Based Recruitment | Compare club reference players and filter external candidates using adjustable thresholds |
+| 04 - Player Comparison | Side-by-side player evaluation |
 
-Screenshots will be added to [`Screenshots/`](Screenshots/).
+Report screenshots are available in [`Screenshots/`](Screenshots/):
+
+- [`Recruitment Overview`](Screenshots/recruitment-overview.png)
+- [`Position Analysis`](Screenshots/position-analysis.png)
+- [`Role-Based Recruitment`](Screenshots/rule-based-recruitment.png)
+- [`Player Comparison`](Screenshots/player-comparison.png)
 
 ## Technology and methods
 
@@ -88,7 +93,10 @@ football-recruitment-scouting/
 │   ├── FMProject.Report/
 │   └── FMProject.SemanticModel/
 ├── Screenshots/
-│   └── (Final page screenshots to be added)
+│   ├── recruitment-overview.png
+│   ├── position-analysis.png
+│   ├── rule-based-recruitment.png
+│   └── player-comparison.png
 ├── Dataset/
 │   └── README.md
 └── Documentation/
@@ -112,10 +120,10 @@ football-recruitment-scouting/
 - Complete and validate the Role-Based Recruitment page.
 - Add player comparison and individual scouting pages.
 - Add a recruitment shortlist workflow.
-- Add final report screenshots and a model diagram.
+- Add a model diagram.
 - Expand the data dictionary from the exact source export schema.
 - Complete validation against the committed PBIP semantic model.
-- Add final report screenshots and presentation polish.
+- Complete presentation polish.
 
 ## Disclaimer
 

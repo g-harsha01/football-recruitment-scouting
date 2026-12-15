@@ -1,11 +1,11 @@
 # Report screenshots
 
-Add final report-page screenshots here using descriptive names, for example:
+The current report-page screenshots are:
 
-- `01-recruitment-overview.png`
-- `02-position-analysis.png`
-- `03-role-based-recruitment.png`
-- `04-player-comparison.png`
+- [`recruitment-overview.png`](recruitment-overview.png)
+- [`position-analysis.png`](position-analysis.png)
+- [`rule-based-recruitment.png`](rule-based-recruitment.png)
+- [`player-comparison.png`](player-comparison.png)
 
 Do not include screenshots containing credentials, local file paths, or other private information.
 
