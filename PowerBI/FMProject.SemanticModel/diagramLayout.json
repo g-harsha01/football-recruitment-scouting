@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 49.895267986885365,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 439.38405528013766
+          },
+          "nodeIndex": "DimClub",
+          "nodeLineageTag": "a7c37f82-f2f6-48ad-a3b3-85a013ff151e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 160.56423470626152,
+            "y": -0.41810341722725752
+          },
+          "nodeIndex": "DimLeague",
+          "nodeLineageTag": "252c5244-d594-4601-959d-97a6fbea0296",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 604.22866115148906,
+            "y": 0
+          },
+          "nodeIndex": "DimPlayer",
+          "nodeLineageTag": "71f0a826-d6bf-4df7-87cb-af05c394a4fa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 624.03847111145865,
+            "y": 518.20106874143653
+          },
+          "nodeIndex": "DimPosition",
+          "nodeLineageTag": "320dc931-72fb-46ab-a89e-27f1d3e38aa3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 337.02795587692128,
+            "y": 203.20777655316451
+          },
+          "nodeIndex": "FactPlayerSeasonStats",
+          "nodeLineageTag": "3d8f0780-6c66-4aba-8739-62983e2e933d",
+          "size": {
+            "height": 419.43016031121545,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 959.9522079103624,
+            "y": 121.62378515594187
+          },
+          "nodeIndex": "Metric Selector",
+          "nodeLineageTag": "859ad2f1-210c-4816-9b6b-354cadb8a94d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1232.1698592099515,
+            "y": 215.3475753919175
+          },
+          "nodeIndex": "Player Selector A",
+          "nodeLineageTag": "f743f797-eb81-4ef4-80c1-f84e05504fcc",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1499.6103040970918,
+            "y": 215.3475753919175
+          },
+          "nodeIndex": "Player Selector B",
+          "nodeLineageTag": "29d0a8b6-0d36-4c6f-84c0-6f0a3523644c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1733.6103040970918,
+            "y": 247.30958607933189
+          },
+          "nodeIndex": "DimRolePosition",
+          "nodeLineageTag": "4481ab73-a561-47cd-bfa8-198c882f361a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1967.6103040970918,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min Key Passes per 90",
+          "nodeLineageTag": "72c305c5-97d9-4dff-ba07-b866c64be005",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2201.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min xA per 90",
+          "nodeLineageTag": "0505ab43-d36e-49a9-a034-435f01566bb9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2435.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min xA per 90 2",
+          "nodeLineageTag": "7d38ecc3-26f3-4b2d-ac65-ecb002e56e62",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2669.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min Prog Passes",
+          "nodeLineageTag": "70e02ca9-1a4c-4126-a49c-335193b8d9d3",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2903.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min Dribble Per 90",
+          "nodeLineageTag": "bf7863cb-4605-4c79-8b6f-f35ab79ca3ed",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3137.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min Goals per 90",
+          "nodeLineageTag": "d96c391e-07d2-4099-9c4e-6d34a0f967ac",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3371.610304097092,
+            "y": 211.30958607933189
+          },
+          "nodeIndex": "Min Ariel Win%",
+          "nodeLineageTag": "c3990f13-8914-4a34-914f-956a1bd410c5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 62.798207592254975,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

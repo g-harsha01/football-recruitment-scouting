@@ -1,0 +1,36 @@
+table DimPosition
+	lineageTag: 320dc931-72fb-46ab-a89e-27f1d3e38aa3
+
+	column 'Best Pos'
+		dataType: string
+		lineageTag: 94afdc66-e211-4ebf-b547-dd2f6e5f7f26
+		summarizeBy: none
+		sourceColumn: Best Pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 03e6bc0e-3450-4eb0-9fb0-e6ec0cb83e62
+		summarizeBy: none
+		sourceColumn: PositionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPosition = m
+		mode: import
+		source =
+				let
+				    Source = Stg_FM27Players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Best Pos"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "PositionKey"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table 'Min Key Passes per 90'
+	lineageTag: 72c305c5-97d9-4dff-ba07-b866c64be005
+
+	measure 'Min Key Passes per 90 Value' = SELECTEDVALUE('Min Key Passes per 90'[Min Key Passes per 90], 0)
+		lineageTag: a953c390-568d-4c9b-92ac-cb9ec199d50d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Key Passes per 90'
+		lineageTag: f21da661-8c3e-4a19-807d-a809636b0583
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Min Key Passes per 90' = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 0.1)
+
+	annotation PBI_Id = 22e67623a18a4e7d9e2284ef74d88107
+

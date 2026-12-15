@@ -1,0 +1,35 @@
+# Power BI packaged/binary files
+*.pbix
+*.pbit
+*.pbids
+*.pbi-tools
+
+# Power BI local state and generated output
+.pbi/
+.pbi-local/
+**/.pbi/
+**/.pbi-local/
+**/DataMashup
+**/Cache.abf
+**/AnalysisServicesWorkspaces/
+
+# Local source exports and potentially sensitive data
+Dataset/Raw/
+Dataset/Source/
+Dataset/*.csv
+Dataset/*.xlsx
+Dataset/*.xls
+Dataset/*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json
+
+# Temporary and generated files
+*.tmp
+*.bak
+~$*
+

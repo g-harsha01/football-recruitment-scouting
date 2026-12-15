@@ -1,0 +1,28 @@
+table 'Min Goals per 90'
+	lineageTag: d96c391e-07d2-4099-9c4e-6d34a0f967ac
+
+	measure 'Min Goals per 90 Value' = SELECTEDVALUE('Min Goals per 90'[Min Goals per 90], 0)
+		lineageTag: 9cf85197-5bff-4f04-98c3-ce56abccf7f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Goals per 90'
+		lineageTag: bab1ce22-db2b-4367-baec-43981dc619d5
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Min Goals per 90' = calculated
+		mode: import
+		source = GENERATESERIES(0, 5, 0.1)
+
+	annotation PBI_Id = f50d569edcdf4c8fa1eb4e56c30e29a5
+

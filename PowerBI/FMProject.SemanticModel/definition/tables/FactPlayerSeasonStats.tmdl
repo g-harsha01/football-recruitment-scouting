@@ -1,0 +1,917 @@
+table FactPlayerSeasonStats
+	lineageTag: 3d8f0780-6c66-4aba-8739-62983e2e933d
+
+	measure 'Total Players' = DISTINCTCOUNT(FactPlayerSeasonStats[PlayerKey])
+		formatString: #,0
+		lineageTag: 501bad84-0d0d-4375-8b80-14ffc7797457
+
+	measure 'Total Clubs' = DISTINCTCOUNT(FactPlayerSeasonStats[ClubKey])
+		formatString: 0
+		lineageTag: c48aca35-74e8-4057-a77e-619ad0738d0c
+
+	measure 'Total Leagues' = COUNTROWS(DimLeague)
+		formatString: 0
+		lineageTag: 93979a64-9e62-459f-bf6b-d5693734b303
+
+	measure 'Average Player Age' = AVERAGE(DimPlayer[Age])
+		lineageTag: 53f6f719-4626-4aa4-9534-2cf0d1106490
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Minutes Played' = AVERAGE(FactPlayerSeasonStats[Minutes])
+		lineageTag: d4d2caa4-83bc-4350-9544-367f0e1cadd8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Goals per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Goals per 90 minutes])
+		lineageTag: a07584ae-7776-4a5e-b6a7-1eed04df0b1c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average xG per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[xG/90])
+		lineageTag: 6dcaf298-18ba-4c44-8909-ce68f4f23147
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Assists per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Asts/90])
+		lineageTag: c8181334-50e7-4258-b0d3-74975b6c37d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Weighted Goals per 90' =
+			
+			DIVIDE(
+			    SUMX(
+			        FactPlayerSeasonStats,
+			        FactPlayerSeasonStats[Goals per 90 minutes] *
+			        FactPlayerSeasonStats[Minutes]
+			    ),
+			    SUM(FactPlayerSeasonStats[Minutes])
+			)
+		lineageTag: 7ff7a547-cc65-4670-a879-2d450bdb46e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Players with 900+ Minutes' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactPlayerSeasonStats[PlayerKey]),
+			    FactPlayerSeasonStats[Minutes] >= 900
+			)
+		formatString: 0
+		lineageTag: b35732e5-b57a-442e-b533-22ecd538d585
+
+	measure 'Players 900+ Minutes %' =
+			
+			DIVIDE(
+			    [Players with 900+ Minutes],
+			    [Total Players]
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: f288ee71-b168-4542-9aa2-6c25602585e7
+
+	measure 'Average Tackles Won per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Tck R])
+		lineageTag: cd297631-6fce-48c7-b636-c280ea5a6984
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Possession Won per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Poss Won/90])
+		lineageTag: 2369711d-fb76-46aa-b100-753429b0c607
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Aerial Win %' =
+			
+			AVERAGE(FactPlayerSeasonStats[Hdr %])
+		lineageTag: 6c0c239d-db28-406f-bb10-82fbed2f94cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Key Passes per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[OP-KP/90])
+		lineageTag: a3d27f4f-d5cb-420e-a706-0a4cab91e264
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average xA per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[xA/90])
+		lineageTag: 73c2339a-6d1a-4c1e-b053-e5e853b836b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Dribbles per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Drb/90])
+		lineageTag: 82ec76bc-f4de-4fa6-b6f6-7cb3be38d4a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Scoring Players' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactPlayerSeasonStats[PlayerKey]),
+			    FactPlayerSeasonStats[Minutes] >= 900,
+			    FactPlayerSeasonStats[Goals per 90 minutes] >= 0.30
+			)
+		formatString: 0
+		lineageTag: ca5e0802-a9cc-49af-b8f3-16c7463c2caf
+
+	measure 'High Scoring Players %' =
+			
+			DIVIDE(
+			    [High Scoring Players],
+			    [Total Players],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f431ae4f-68a9-4abe-beba-16c32b9d1a5e
+
+	measure 'Eligible Player Goals Rank' =
+			
+			IF(
+			    SUM(FactPlayerSeasonStats[Minutes]) >= 900,
+			    RANKX(
+			        FILTER(
+			            ALLSELECTED(DimPlayer),
+			            CALCULATE(
+			                SUM(FactPlayerSeasonStats[Minutes])
+			            ) >= 900
+			        ),
+			        [Average Goals per 90],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 66e8b214-e620-4f5d-a4c0-3945bdfd7c7f
+
+	measure Goals = DIVIDE([Average Goals per 90],90)*[Average Minutes Played]
+		formatString: 0
+		lineageTag: 7c781316-f93a-4d3a-8672-c4bc78cae40b
+
+	measure 'Striker Goals Rank' =
+			
+			VAR CurrentPlayerMinutes =
+			    CALCULATE(
+			        SUM(FactPlayerSeasonStats[Minutes]),
+			        FactPlayerSeasonStats[PositionKey] = 9
+			    )
+			RETURN
+			IF(
+			    CurrentPlayerMinutes >= 900,
+			    RANKX(
+			        FILTER(
+			            ALLSELECTED(DimPlayer),
+			            CALCULATE(
+			                SUM(FactPlayerSeasonStats[Minutes]),
+			                FactPlayerSeasonStats[PositionKey] = 9
+			            ) >= 900
+			        ),
+			        CALCULATE(
+			            [Average Goals per 90],
+			            FactPlayerSeasonStats[PositionKey] = 9
+			        ),
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 8a5f044b-55e6-4cf4-a698-1587d86ed9aa
+
+	measure 'Dynamic Position Goals Rank' =
+			
+			VAR SelectedPosition =
+			    SELECTEDVALUE(DimPosition[PositionKey])
+			VAR CurrentPlayerMinutes =
+			    CALCULATE(
+			        SUM(FactPlayerSeasonStats[Minutes]),
+			        FactPlayerSeasonStats[PositionKey] = SelectedPosition
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(SelectedPosition)
+			        && CurrentPlayerMinutes >= 900,
+			    RANKX(
+			        FILTER(
+			            ALLSELECTED(DimPlayer),
+			            CALCULATE(
+			                SUM(FactPlayerSeasonStats[Minutes]),
+			                FactPlayerSeasonStats[PositionKey] = SelectedPosition
+			            ) >= 900
+			        ),
+			        CALCULATE(
+			            [Average Goals per 90],
+			            FactPlayerSeasonStats[PositionKey] = SelectedPosition
+			        ),
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 0e75a89c-3495-4e6a-b5d3-4bc4b803c6a3
+
+	measure 'Position Goals 75th Percentile' =
+			
+			PERCENTILEX.INC(
+			    FILTER(
+			        ALLSELECTED(DimPlayer),
+			        CALCULATE(
+			            SUM(FactPlayerSeasonStats[Minutes])
+			        ) >= 900
+			    ),
+			    [Average Goals per 90],
+			    0.75
+			)
+		lineageTag: f73312c2-3ab3-402d-965e-223dd3eb7b36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Above Position 75th Percentile' =
+			
+			VAR PlayerGoalsRate =
+			    [Average Goals per 90]
+			VAR PositionBenchmark =
+			    [Position Goals 75th Percentile]
+			RETURN
+			IF(
+			    SUM(FactPlayerSeasonStats[Minutes]) >= 900
+			        && PlayerGoalsRate > PositionBenchmark,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: ecb67aa5-4eac-43c5-9a36-4c0c00a40795
+
+	measure 'Position Selection Status' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    NOT ISFILTERED(DimPosition[Best Pos]),
+			        "All positions",
+			    HASONEVALUE(DimPosition[Best Pos]),
+			        "One position selected",
+			    "Multiple positions selected"
+			)
+			
+			```
+		lineageTag: 64ea3b27-3f74-4e7e-9811-74ea72eb48dc
+
+	measure 'Selected Metric Percentile' =
+			
+			VAR CurrentPlayerMinutes =
+			    SUM(FactPlayerSeasonStats[Minutes])
+			
+			VAR EligiblePlayers =
+			    FILTER(
+			        ALLSELECTED(DimPlayer),
+			        CALCULATE(
+			            SUM(FactPlayerSeasonStats[Minutes])
+			        ) >= 900
+			    )
+			
+			VAR PlayerCount =
+			    COUNTROWS(EligiblePlayers)
+			
+			VAR PlayerRank =
+			    RANKX(
+			        EligiblePlayers,
+			        [Selected Performance Metric],
+			        ,
+			        DESC,
+			        SKIP
+			    )
+			
+			RETURN
+			IF(
+			    CurrentPlayerMinutes >= 900
+			        && PlayerCount > 1,
+			    DIVIDE(
+			        PlayerCount - PlayerRank,
+			        PlayerCount - 1
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9e001ff2-be29-44db-918c-f619011e6c08
+
+	measure 'Player A Goals per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Goals per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 96c23a3d-a747-4f05-9a37-d439453afcfe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Goals per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Goals per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 64f4efa2-5e89-4f63-8747-afe02af022a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Shots per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Shot/90])
+		lineageTag: aab5ab35-2f7e-4da4-9b84-995a81802c58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Progressive Passes per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[Pr passes/90])
+		lineageTag: 44217224-d23e-4776-91b3-74f37822c679
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Crosses Attempted per 90' =
+			
+			AVERAGE(FactPlayerSeasonStats[OP-Crs A/90])
+		lineageTag: ece7a9a3-04d9-485a-87de-f4970e05b74f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dynamic Metric Rank' =
+			
+			VAR CurrentPlayerMinutes =
+			    SUM(FactPlayerSeasonStats[Minutes])
+			
+			VAR EligiblePlayers =
+			    FILTER(
+			        ALLSELECTED(DimPlayer),
+			        CALCULATE(
+			            SUM(FactPlayerSeasonStats[Minutes])
+			        ) >= 900
+			    )
+			
+			RETURN
+			IF(
+			    CurrentPlayerMinutes >= 900,
+			    RANKX(
+			        EligiblePlayers,
+			        [Selected Performance Metric],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 058120ee-a633-46cf-9f7a-19a7b8817733
+
+	measure 'Selected Role Position Match' = ```
+			
+			VAR SelectedRole =
+			    SELECTEDVALUE(DimRolePosition[Role])
+			
+			VAR CurrentPositionKey =
+			    VALUE(
+			        SELECTEDVALUE(FactPlayerSeasonStats[PositionKey])
+			    )
+			
+			VAR MatchingPositions =
+			    CALCULATE(
+			        COUNTROWS(DimRolePosition),
+			        DimRolePosition[Role] = SelectedRole,
+			        DimRolePosition[PositionKey] = CurrentPositionKey
+			    )
+			
+			RETURN
+			IF(
+			    NOT ISBLANK(SelectedRole)
+			        && MatchingPositions > 0,
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 7523b232-c0b9-4ecb-b772-f107f90f971b
+
+	measure 'Player A xG per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average xG per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 6b9a7d55-4ab1-4f27-9f9b-2ca9f4231b01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B xG per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average xG per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 9d8c6a2e-6f1b-4c0a-8a37-5e2d9b7f1042
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Assists per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Assists per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 5a9d2f6c-1e74-48b0-83fc-7d6b2a9f3041
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Assists per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Assists per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 7f2b6d9a-4c18-45e0-93fc-1a6e8b5d2047
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Key Passes per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Key Passes per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 1e7b4c9a-5d23-46f0-82ae-9b6d1c7e3045
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Key Passes per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Key Passes per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 3c8f1a6e-7b24-45d0-92fc-5e1b6a9d7043
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A xA per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average xA per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: a1f4c8e2-7b35-4d69-92ae-0c6f1b8d3e57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B xA per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average xA per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: c7e2a9f1-5b04-46d8-83fc-1a6e9b2d7f40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Dribbles per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Dribbles per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 4c7e1a9f-2b58-46d0-83f5-9a6c1e7b2043
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Dribbles per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Dribbles per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: 8f3b6d1a-5c79-42e0-94fc-7a2d1b6e5038
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Progressive Passes per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Progressive Passes per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: e5b8c2f6-1d47-4a90-8c3e-7f2b6d9a1045
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Progressive Passes per 90' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Progressive Passes per 90],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: f2a6d9c4-8b13-45e7-91fc-3d0a5b7e2648
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Aerial Win %' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Aerial Win %],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: b6e1a9d3-4f27-48c0-92ae-5d7b1f6e8034
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Aerial Win %' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    [Average Aerial Win %],
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        FactPlayerSeasonStats[PlayerKey]
+			    )
+			)
+		lineageTag: d9a5c2f7-1b48-46e0-83fc-7d2a6b9f5031
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Minutes' =
+			
+			VAR SelectedPlayer =
+			    SELECTEDVALUE('Player Selector A'[Player])
+			RETURN
+			    CALCULATE(
+			        [Average Minutes Played],
+			        TREATAS({SelectedPlayer}, DimPlayer[Player])
+			    )
+		lineageTag: 2fe6e144-34e7-44be-82ce-0a03b13941d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player B Minutes' =
+			
+			VAR SelectedPlayer =
+			    SELECTEDVALUE('Player Selector B'[Player])
+			RETURN
+			    CALCULATE(
+			        [Average Minutes Played],
+			        TREATAS({SelectedPlayer}, DimPlayer[Player])
+			    )
+		lineageTag: a13c156f-20ff-4fbd-b678-518cf20371c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Player A Age' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    SELECTEDVALUE(DimPlayer[Age]),
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        DimPlayer[PlayerKey]
+			    )
+			)
+		formatString: 0
+		lineageTag: 2d7a9c4e-5f18-46b0-83fc-1a6e9b7d2045
+
+	measure 'Player B Age' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			RETURN
+			CALCULATE(
+			    SELECTEDVALUE(DimPlayer[Age]),
+			    TREATAS(
+			        {SelectedPlayerKey},
+			        DimPlayer[PlayerKey]
+			    )
+			)
+		formatString: 0
+		lineageTag: 6e1b8d3a-7c24-45f0-92ae-5d6b1f9c7048
+
+	measure 'Player A Club' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector A'[PlayerKey])
+			VAR SelectedClubKey =
+			    CALCULATE(
+			        SELECTEDVALUE(FactPlayerSeasonStats[ClubKey]),
+			        TREATAS(
+			            {SelectedPlayerKey},
+			            FactPlayerSeasonStats[PlayerKey]
+			        )
+			    )
+			RETURN
+			CALCULATE(
+			    SELECTEDVALUE(DimClub[Club]),
+			    TREATAS(
+			        {SelectedClubKey},
+			        DimClub[ClubKey]
+			    )
+			)
+		lineageTag: 8f3c1a6e-5b27-49d0-92ae-7c1b6d4f5038
+
+	measure 'Player B Club' =
+			
+			VAR SelectedPlayerKey =
+			    SELECTEDVALUE('Player Selector B'[PlayerKey])
+			VAR SelectedClubKey =
+			    CALCULATE(
+			        SELECTEDVALUE(FactPlayerSeasonStats[ClubKey]),
+			        TREATAS(
+			            {SelectedPlayerKey},
+			            FactPlayerSeasonStats[PlayerKey]
+			        )
+			    )
+			RETURN
+			CALCULATE(
+			    SELECTEDVALUE(DimClub[Club]),
+			    TREATAS(
+			        {SelectedClubKey},
+			        DimClub[ClubKey]
+			    )
+			)
+		lineageTag: b7e2a9f1-4c36-45d0-83fc-1a6e8b5d2047
+
+	column Minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 08a2cb4e-c3c8-4a4a-865e-ef0ea61e60b8
+		summarizeBy: sum
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tck R'
+		dataType: int64
+		formatString: 0
+		lineageTag: c57b6d9f-c690-4a40-9389-cc3891953d7e
+		summarizeBy: sum
+		sourceColumn: Tck R
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hdr %'
+		dataType: int64
+		formatString: 0
+		lineageTag: df5ba9b9-8ffc-4a2b-b90e-8c1742ef25ce
+		summarizeBy: sum
+		sourceColumn: Hdr %
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Poss Won/90'
+		dataType: double
+		lineageTag: 856435ad-0b16-42a6-8438-536c906786db
+		summarizeBy: sum
+		sourceColumn: Poss Won/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pr passes/90'
+		dataType: double
+		lineageTag: c889c0f2-30d6-434f-a66b-e12585e47386
+		summarizeBy: sum
+		sourceColumn: Pr passes/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Drb/90
+		dataType: double
+		lineageTag: b8cbf2b1-4317-4ad1-b0a1-37d8c7c25990
+		summarizeBy: sum
+		sourceColumn: Drb/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'OP-Crs A/90'
+		dataType: double
+		lineageTag: c87a12e1-0fc6-4878-b5c3-78f2985606cd
+		summarizeBy: sum
+		sourceColumn: OP-Crs A/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OP-KP/90
+		dataType: double
+		lineageTag: 6655920b-4b26-4b51-b6f6-47b555dfafd0
+		summarizeBy: sum
+		sourceColumn: OP-KP/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Asts/90
+		dataType: double
+		lineageTag: fe8fa70e-aacb-413a-9d2b-d01a4dfb3c6e
+		summarizeBy: sum
+		sourceColumn: Asts/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column xA/90
+		dataType: double
+		lineageTag: e3af168a-bb91-4e86-9324-0f8e1b6673b6
+		summarizeBy: sum
+		sourceColumn: xA/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Shot/90
+		dataType: double
+		lineageTag: f23dce55-47b0-4426-9d42-11a8937cfd23
+		summarizeBy: sum
+		sourceColumn: Shot/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column xG/90
+		dataType: double
+		lineageTag: b378f98b-a268-44d4-8e28-f1a38fb69bc5
+		summarizeBy: sum
+		sourceColumn: xG/90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Goals per 90 minutes'
+		dataType: double
+		lineageTag: fd4404db-5c6b-429f-a045-4d5ce1ebd2ce
+		summarizeBy: sum
+		sourceColumn: Goals per 90 minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlayerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c481d6e-775d-4f53-af28-1d9c6849532c
+		summarizeBy: none
+		sourceColumn: PlayerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a0658477-ee74-41a1-b70f-a35ee647c17b
+		summarizeBy: none
+		sourceColumn: ClubKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eca2666-8c37-430d-9660-324b4d84b227
+		summarizeBy: none
+		sourceColumn: PositionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPlayerSeasonStats = m
+		mode: import
+		source =
+				let
+				    Source = Stg_FM27Players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Unique ID", "Club", "Based In", "Division", "Best Pos", "Minutes", "Tck R", "Hdr %", "Poss Won/90", "Pr passes/90", "Drb/90", "OP-Crs A/90", "OP-KP/90", "Asts/90", "xA/90", "Shot/90", "xG/90", "Goals per 90 minutes"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"Unique ID"}, DimPlayer, {"Unique ID"}, "DimPlayer", JoinKind.LeftOuter),
+				    #"Expanded DimPlayer" = Table.ExpandTableColumn(#"Merged Queries", "DimPlayer", {"PlayerKey"}, {"PlayerKey"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded DimPlayer", {"Club", "Based In", "Division"}, DimClub, {"Club", "Based In", "Division"}, "DimClub", JoinKind.LeftOuter),
+				    #"Expanded DimClub" = Table.ExpandTableColumn(#"Merged Queries1", "DimClub", {"ClubKey", "LeagueKey"}, {"ClubKey", "LeagueKey"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded DimClub", {"Best Pos"}, DimPosition, {"Best Pos"}, "DimPosition", JoinKind.LeftOuter),
+				    #"Expanded DimPosition" = Table.ExpandTableColumn(#"Merged Queries2", "DimPosition", {"PositionKey"}, {"PositionKey"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded DimPosition",{"Unique ID", "Club", "Based In", "Division", "Best Pos", "LeagueKey"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

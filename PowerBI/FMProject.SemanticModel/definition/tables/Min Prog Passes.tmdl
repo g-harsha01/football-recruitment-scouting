@@ -1,0 +1,28 @@
+table 'Min Prog Passes'
+	lineageTag: 70e02ca9-1a4c-4126-a49c-335193b8d9d3
+
+	measure 'Min Prog Passes Value' = SELECTEDVALUE('Min Prog Passes'[Min Prog Passes], 0)
+		lineageTag: cd0616f9-e9a8-4e06-87ae-cfd0d17ee367
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Prog Passes'
+		lineageTag: 61948819-96eb-4f3d-9287-8e0f72d9c560
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Min Prog Passes' = calculated
+		mode: import
+		source = GENERATESERIES(0, 15, 0.5)
+
+	annotation PBI_Id = 5656ac321265499db68f39e720dbcebd
+

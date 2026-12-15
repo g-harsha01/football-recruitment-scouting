@@ -1,6 +1,6 @@
 # DAX measure catalogue
 
-This catalogue documents the measures created during the project. Field names and formulas should be compared with the current PBIP semantic model before publishing a final release.
+This catalogue documents the measures created during the project. The catalogue has been checked against the current PBIP semantic model in `PowerBI/FMProject.SemanticModel/definition/`. The PBIP model remains the source of truth for final validation.
 
 ## Market and playing-time measures
 
@@ -172,11 +172,21 @@ This measure checks whether the current player's position key is mapped to the s
 
 ## Role-based threshold logic
 
-The report uses What-if parameters for minimum acceptable values. The initial criteria are documented in `Role-Based-Recruitment.md`.
+The report uses What-if parameters for minimum acceptable values. The parameter tables and generated measures currently present in the model are:
 
-The planned unified measure checks:
+- `Min Key Passes per 90 Value`
+- `Min xA per 90 Value`
+- `Min xA per 90 Value 2`
+- `Min Prog Passes Value`
+- `Min Dribble Per 90 Value`
+- `Min Goals per 90 Value`
+- `Min Ariel Win% Value`
+
+The initial criteria are documented in `Role-Based-Recruitment.md`.
+
+The planned unified measure should check:
 - selected role,
 - the role's three applicable metric thresholds,
 - a minimum playing-time requirement of 900 minutes.
 
-It returns 1 for eligible candidates and 0 otherwise. Confirm the exact final DAX and generated What-if parameter measure names against the PBIP file before treating this as a validated release.
+The current PBIP model does not yet contain this unified measure. It should return 1 for eligible candidates and 0 otherwise when implemented. The role-match measure and individual What-if parameter measures are present; the unified candidate-eligibility measure remains a documented follow-up item.

@@ -1,0 +1,52 @@
+table 'Metric Selector'
+	lineageTag: 0d6be63d-fe2e-4d1c-89f3-f069d7925519
+
+	measure 'Selected Performance Metric' =
+			
+			VAR SelectedMetric =
+			    SELECTEDVALUE(
+			        'Metric Selector'[Metric],
+			        "Goals per 90"
+			    )
+			RETURN
+			SWITCH(
+			    SelectedMetric,
+			    "Goals per 90", [Average Goals per 90],
+			    "xG per 90", [Average xG per 90],
+			    "Shots per 90", [Average Shots per 90],
+			    "Assists per 90", [Average Assists per 90],
+			    "Key Passes per 90", [Average Key Passes per 90],
+			    "xA per 90", [Average xA per 90],
+			    "Dribbles per 90", [Average Dribbles per 90],
+			    "Progressive Passes per 90", [Average Progressive Passes per 90],
+			    "Crosses Attempted per 90", [Average Crosses Attempted per 90],
+			    "Tackles Won per 90", [Average Tackles Won per 90],
+			    "Possession Won per 90", [Average Possession Won per 90],
+			    "Aerial Win %", [Average Aerial Win %],
+			    BLANK()
+			)
+		lineageTag: 1fffde85-08f6-4cf4-9145-05f93a87815b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Metric
+		dataType: string
+		lineageTag: 706635c9-4034-4d11-abd7-0d5d43cc22ed
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Metric Selector' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcs9PzClWKEgtUrA0UIrViVaqcEfmBWfkl6BIOxYXZxajCnmnVioEJBYXp6Ka44jMcynKTErKQVURUJSfXpQKNK8sFYt+56J8sJBjSUlqbkFJagqyZEhicjbItPD8PBQTwVqKM4GiaDKOqUWZiTkK4Zl5CqpKsbEA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Metric = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Metric", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

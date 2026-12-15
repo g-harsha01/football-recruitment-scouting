@@ -1,0 +1,28 @@
+table 'Min xA per 90 2'
+	lineageTag: 7d38ecc3-26f3-4b2d-ac65-ecb002e56e62
+
+	measure 'Min xA per 90 Value 2' = SELECTEDVALUE('Min xA per 90 2'[Min xA per 90], 0)
+		lineageTag: f458d822-0ec5-4b0d-a2e3-b81898824bd1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min xA per 90'
+		lineageTag: a704a30d-c5ea-4cb0-82ef-1011c6e3379d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Min xA per 90 2' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1, 0.05)
+
+	annotation PBI_Id = 5d92b0ff24a140f4a7c95db52980dcc7
+

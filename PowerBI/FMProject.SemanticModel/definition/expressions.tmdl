@@ -1,0 +1,16 @@
+expression Stg_FM27Players =
+		let
+		    Source = Csv.Document(File.Contents("C:\path\to\your\FM27-export.csv"),[Delimiter=",", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Unique ID", Int64.Type}, {"Player", type text}, {"Nation", type text}, {"Club", type text}, {"Based In", type text}, {"Division", type text}, {"Best Pos", type text}, {"Age", Int64.Type}, {"Transfer Value", type text}, {"Wage", type text}, {"Minutes", Int64.Type}, {"Tck R", Int64.Type}, {"Hdr %", Int64.Type}, {"Poss Won/90", type number}, {"Pr passes/90", type number}, {"Drb/90", type number}, {"OP-Crs A/90", type number}, {"OP-KP/90", type number}, {"Asts/90", type number}, {"xA/90", type number}, {"Shot/90", type number}, {"xG/90", type number}, {"Goals per 90 minutes", type number}}),
+		    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Player", Order.Ascending}}),
+		    #"Trimmed Text" = Table.TransformColumns(#"Sorted Rows",{{"Player", Text.Trim, type text}, {"Nation", Text.Trim, type text}, {"Club", Text.Trim, type text}, {"Based In", Text.Trim, type text}, {"Division", Text.Trim, type text}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Trimmed Text", each ([Player] <> ""))
+		in
+		    #"Filtered Rows"
+	lineageTag: 5f55a641-2259-415e-9cc7-cd6059dd4521
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

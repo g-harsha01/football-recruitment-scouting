@@ -1,0 +1,32 @@
+table 'Player Selector A'
+	lineageTag: f743f797-eb81-4ef4-80c1-f84e05504fcc
+
+	column PlayerKey
+		formatString: 0
+		lineageTag: 67ee2893-fefd-416d-b31f-b053040c91c6
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [PlayerKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Player
+		lineageTag: 97024ce8-6ec3-4001-aaa5-326ebaecb836
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Player]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Player Selector A' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    DimPlayer,
+				    "PlayerKey", DimPlayer[PlayerKey],
+				    "Player", DimPlayer[Player]
+				)
+
+	annotation PBI_Id = b81539384ebc425a88228971404465e4
+

@@ -1,0 +1,28 @@
+table 'Min Dribble Per 90'
+	lineageTag: bf7863cb-4605-4c79-8b6f-f35ab79ca3ed
+
+	measure 'Min Dribble Per 90 Value' = SELECTEDVALUE('Min Dribble Per 90'[Min Dribble Per 90], 0)
+		lineageTag: 7b28af7a-8b73-45ec-9182-94c8777e1e79
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Dribble Per 90'
+		lineageTag: 56efe3f5-1ce2-4d8d-ac3e-9935397a7be5
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Min Dribble Per 90' = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 0.1)
+
+	annotation PBI_Id = 67cb939ef13f45f9877cbd997d4bcbbc
+

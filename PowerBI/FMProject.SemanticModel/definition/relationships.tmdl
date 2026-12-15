@@ -1,0 +1,18 @@
+relationship AutoDetected_4f5fbaee-7907-4090-b92e-9b2cbb2042fa
+	fromColumn: DimClub.'Based In'
+	toColumn: DimLeague.'Based In'
+
+relationship AutoDetected_c1385081-10d5-4d8d-a00b-e4820a347abb
+	fromColumn: FactPlayerSeasonStats.ClubKey
+	toColumn: DimClub.ClubKey
+
+relationship AutoDetected_2a553361-33e9-4c5a-9f09-9f583633610f
+	fromColumn: FactPlayerSeasonStats.PositionKey
+	toColumn: DimPosition.PositionKey
+
+relationship 61c06eb7-190e-580d-57e1-96048946115c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FactPlayerSeasonStats.PlayerKey
+	toColumn: DimPlayer.PlayerKey
+

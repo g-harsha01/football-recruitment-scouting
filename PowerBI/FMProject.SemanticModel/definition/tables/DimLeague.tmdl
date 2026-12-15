@@ -1,0 +1,44 @@
+table DimLeague
+	lineageTag: 252c5244-d594-4601-959d-97a6fbea0296
+
+	column 'Based In'
+		dataType: string
+		lineageTag: a2fa1839-3852-464d-9564-0885c895d6c0
+		summarizeBy: none
+		sourceColumn: Based In
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: a66cb5c3-dfe3-45d9-9109-a348a42f9a1e
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeagueKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f120fbbb-bb46-4385-9b61-541833e57337
+		summarizeBy: none
+		sourceColumn: LeagueKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimLeague = m
+		mode: import
+		source =
+				let
+				    Source = Stg_FM27Players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Based In", "Division"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"Division"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "LeagueKey"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -84,7 +84,9 @@ football-recruitment-scouting/
 ├── README.md
 ├── .gitignore
 ├── PowerBI/
-│   └── (Power BI PBIP project files to be added)
+│   ├── FMProject.pbip
+│   ├── FMProject.Report/
+│   └── FMProject.SemanticModel/
 ├── Screenshots/
 │   └── (Final page screenshots to be added)
 ├── Dataset/
@@ -101,7 +103,7 @@ football-recruitment-scouting/
 
 1. Review the screenshots and documentation.
 2. Obtain or create a compatible FM27 player export.
-3. Open the Power BI project once the PBIP files are added.
+3. Open [`PowerBI/FMProject.pbip`](PowerBI/FMProject.pbip) in Power BI Desktop.
 4. Refresh the model using your own source data, if the query paths and schema match.
 5. Explore the report pages and interact with the role and metric slicers.
 
@@ -112,8 +114,8 @@ football-recruitment-scouting/
 - Add a recruitment shortlist workflow.
 - Add final report screenshots and a model diagram.
 - Expand the data dictionary from the exact source export schema.
-- Add PBIP report and semantic-model files.
-- Complete final validation, documentation and presentation polish.
+- Complete validation against the committed PBIP semantic model.
+- Add final report screenshots and presentation polish.
 
 ## Disclaimer
 

@@ -1,0 +1,59 @@
+table DimRolePosition
+	lineageTag: 4481ab73-a561-47cd-bfa8-198c882f361a
+
+	column Role
+		dataType: string
+		lineageTag: daf47f20-23ad-4b6f-b2cb-0cb833e6114b
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Best Pos'
+		dataType: string
+		lineageTag: 23d3b27b-898b-4dad-bb0c-51881265ab1b
+		summarizeBy: none
+		sourceColumn: Best Pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionKey = ```
+			
+			SWITCH(
+			    DimRolePosition[Best Pos],
+			    "AM(L)", 1,
+			    "AM(R)", 2,
+			    "D(L)", 3,
+			    "D(C)", 4,
+			    "DM", 5,
+			    "GK", 6,
+			    "D(R)", 7,
+			    "WB(L)", 8,
+			    "ST", 9,
+			    "M(C)", 10,
+			    "M(R)", 11,
+			    "AM(C)", 12,
+			    "WB(R)", 13,
+			    "M(L)", 14,
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5788e17c-6a3a-4f31-8933-6c6795b8e9a5
+		summarizeBy: count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimRolePosition = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wci5KTSzJLEtV8M1MSctMzUlJLVLSUfLVcNYEUkqxOrhUOCIrcSwpSUzOzsxLVwgHEjD5IEwjkKV94NIhiUXpqSUKaflF5YlFKUDR4BC8OoMIWAw1ORYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Role = _t, #"Best Pos" = _t, PositionKey = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Role", type text}, {"Best Pos", type text}, {"PositionKey", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"PositionKey"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

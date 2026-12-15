@@ -1,0 +1,116 @@
+table DimClub
+	lineageTag: a7c37f82-f2f6-48ad-a3b3-85a013ff151e
+
+	measure 'Meets Key Passes Threshold' =
+			
+			IF(
+			    [Average Key Passes per 90] >= [Min Key Passes per 90 Value],
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 3fad2885-d96d-4737-a6ef-bbef824418a2
+
+	measure 'Meets Role Recruitment Thresholds' = ```
+			
+			VAR SelectedRole =
+			    SELECTEDVALUE(DimRolePosition[Role])
+			
+			VAR MeetsThresholds =
+			    SWITCH(
+			        SelectedRole,
+			
+			        "Creative Midfielder",
+			            [Average Key Passes per 90] >= [Min Key Passes per 90 Value]
+			                && [Average xA per 90] >= [Min xA per 90 Value]
+			                && [Average Progressive Passes per 90] >= [Min Prog Passes Value],
+			
+			        "Attacking Winger",
+			            [Average Goals per 90] >= [Min Goals per 90 Value]
+			                && [Average Dribbles per 90] >= [Min Dribble Per 90 Value],
+			
+			        "Creative Winger",
+			            [Average Key Passes per 90] >= [Min Key Passes per 90 Value]
+			                && [Average xA per 90] >= [Min xA per 90 Value]
+			                && [Average Dribbles per 90] >= [Min Dribble Per 90 Value],
+			
+			        "Target forward",
+			            [Average Goals per 90] >= [Min Goals per 90 Value]
+			                && [Average Aerial Win %] >= [Min Ariel Win% Value],
+			
+			        FALSE()
+			    )
+			
+			RETURN
+			    IF(
+			        [Average Minutes Played] >= 900
+			            && MeetsThresholds,
+			        1,
+			        0
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 4f20c42d-2ec1-412f-99c9-a95409bef22d
+
+	column Club
+		dataType: string
+		lineageTag: b81cc692-0152-4ab8-80c4-bae20734387a
+		summarizeBy: none
+		sourceColumn: Club
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Based In'
+		dataType: string
+		lineageTag: fca6f11e-76df-427d-8b47-15d20e9e68ef
+		summarizeBy: none
+		sourceColumn: Based In
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 8dd96958-b970-4e15-a0f7-74413c0c6ace
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c7591cf-04ee-4862-8adb-46a0ebf488f0
+		summarizeBy: none
+		sourceColumn: ClubKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeagueKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c0874914-834a-4cf1-9023-14a64f1a47fe
+		summarizeBy: count
+		sourceColumn: LeagueKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClub = m
+		mode: import
+		source =
+				let
+				    Source = Stg_FM27Players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Club", "Based In", "Division"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Blank Rows", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "ClubKey"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Division", "Based In"}, DimLeague, {"Division", "Based In"}, "DimLeague", JoinKind.LeftOuter),
+				    #"Expanded DimLeague" = Table.ExpandTableColumn(#"Merged Queries", "DimLeague", {"LeagueKey"}, {"LeagueKey"})
+				in
+				    #"Expanded DimLeague"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

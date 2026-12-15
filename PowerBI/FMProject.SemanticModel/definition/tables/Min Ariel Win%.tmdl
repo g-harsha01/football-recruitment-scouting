@@ -1,0 +1,26 @@
+table 'Min Ariel Win%'
+	lineageTag: c3990f13-8914-4a34-914f-956a1bd410c5
+
+	measure 'Min Ariel Win% Value' = SELECTEDVALUE('Min Ariel Win%'[Min Ariel Win%], 0)
+		formatString: 0
+		lineageTag: c2da684b-84da-49e9-92d7-4a58a58fb1c3
+
+	column 'Min Ariel Win%'
+		formatString: 0
+		lineageTag: beff68aa-008f-466d-a30a-2539bea93713
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Min Ariel Win%' = calculated
+		mode: import
+		source = GENERATESERIES(0, 100, 1)
+
+	annotation PBI_Id = 5c95f6661ffd4ac9abb4654932a8222b
+

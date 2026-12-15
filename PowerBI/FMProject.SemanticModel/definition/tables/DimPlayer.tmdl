@@ -1,0 +1,62 @@
+table DimPlayer
+	lineageTag: 71f0a826-d6bf-4df7-87cb-af05c394a4fa
+
+	column 'Unique ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e20d9f6-3ed9-446e-955d-183fec2ea86d
+		summarizeBy: count
+		sourceColumn: Unique ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Player
+		dataType: string
+		lineageTag: 5ad8adce-71a6-4c68-b763-a1b15fe1a945
+		summarizeBy: none
+		sourceColumn: Player
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nation
+		dataType: string
+		lineageTag: 20fe325f-95e2-412a-847f-902a7db15eea
+		summarizeBy: none
+		sourceColumn: Nation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 92335c27-4020-4f97-8b46-256bacc1e1c6
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlayerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 78fe10fe-bac5-4434-90ee-e14edfdb8922
+		summarizeBy: none
+		sourceColumn: PlayerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPlayer = m
+		mode: import
+		source =
+				let
+				    Source = Stg_FM27Players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Unique ID", "Player", "Nation", "Age"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"Unique ID"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "PlayerKey"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

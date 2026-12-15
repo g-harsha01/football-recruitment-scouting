@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Stg_FM27Players","DimPlayer","DimClub","DimLeague","DimPosition","FactPlayerSeasonStats","Metric Selector","DimRolePosition"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimPlayer
+ref table DimClub
+ref table DimLeague
+ref table DimPosition
+ref table FactPlayerSeasonStats
+ref table 'Player Selector A'
+ref table 'Player Selector B'
+ref table 'Metric Selector'
+ref table DimRolePosition
+ref table 'Min Key Passes per 90'
+ref table 'Min xA per 90'
+ref table 'Min xA per 90 2'
+ref table 'Min Prog Passes'
+ref table 'Min Dribble Per 90'
+ref table 'Min Goals per 90'
+ref table 'Min Ariel Win%'
+
+ref cultureInfo en-US
+
