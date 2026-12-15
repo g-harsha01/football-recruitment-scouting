@@ -4,7 +4,6 @@
 
 An interactive Power BI solution designed to help a football recruitment department explore the player market, evaluate players within positions, and identify potential recruitment candidates using transparent, role-specific performance criteria.
 
-> **Project status:** Initial portfolio documentation and dashboard build snapshot. Recruitment Overview and Position Analysis are complete. Role-Based Recruitment is being developed. Further report pages and refinements will be added in later updates.
 
 ## Business problem
 
@@ -20,16 +19,14 @@ The report is designed to help answer questions such as:
 
 ## Current dashboard
 
-| Page | Purpose | Status |
+| Page | Purpose
 |---|---|---|
-| 01 - Recruitment Overview | Market overview, player distribution and standout performers | Complete |
-| 02 - Position Analysis | Position-filtered rankings, percentiles and performance relationships | Complete |
-| 03 - Role-Based Recruitment | Compare club reference players and filter external candidates using adjustable thresholds | In development |
-| 04 - Player Comparison | Side-by-side player evaluation | Planned |
-| 05 - Individual Scouting Profile | Detailed player profile | Planned |
-| 06 - Recruitment Shortlist | Narrow down and retain recruitment targets | Planned |
+| 01 - Recruitment Overview | Market overview, player distribution and standout performers
+| 02 - Position Analysis | Position-filtered rankings, percentiles and performance relationships 
+| 03 - Role-Based Recruitment | Compare club reference players and filter external candidates using adjustable thresholds 
+| 04 - Player Comparison | Side-by-side player evaluation
 
-Screenshots will be added to [`Screenshots/`](Screenshots/) as pages are finalised.
+Screenshots will be added to [`Screenshots/`](Screenshots/).
 
 ## Technology and methods
 
